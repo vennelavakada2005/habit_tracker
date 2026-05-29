@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Habit Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">Habit<span>ly</span></div>
+      <div class="controls">
+        <input id="search" type="search" placeholder="Search habits..." />
+        <button id="toggle-theme" title="Toggle dark/light">🌗</button>
+        <button id="open-settings" title="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="left">
+        <div class="dashboard card">
+          <div class="dash-row">
+            <div>
+              <h3>Total Habits</h3>
+              <div id="total-habits" class="big">0</div>
+            </div>
+            <div>
+              <h3>Completed Today</h3>
+              <div id="completed-today" class="big">0</div>
+            </div>
+            <div>
+              <h3>Current Streak</h3>
+              <div id="current-streak" class="big">0</div>
+            </div>
+          </div>
+          <div class="weekly">
+            <h4>Weekly Progress</h4>
+            <div id="weekly-chart" class="bars"></div>
+          </div>
+        </div>
+
+        <div class="filters card">
+          <div class="filter-row">
+            <button class="filter active" data-filter="all">All</button>
+            <button class="filter" data-filter="completed">Completed</button>
+            <button class="filter" data-filter="pending">Pending</button>
+            <select id="sort-select">
+              <option value="created">Newest</option>
+              <option value="name">Name</option>
+            </select>
+          </div>
+          <div class="add-row">
+            <input id="new-habit" placeholder="Add new habit (e.g., Read 30 min)" />
+            <button id="add-btn" class="btn primary">Add</button>
+          </div>
+        </div>
+
+        <div class="habits card" id="habits-list">
+          <!-- Habit cards render here -->
+        </div>
+      </section>
+
+      <section class="right">
+        <div class="stats card">
+          <h3>Statistics</h3>
+          <div id="completion-percent" class="stat-row">
+            <div class="label">Completion</div>
+            <div class="value">0%</div>
+            <div class="progress"><div class="progress-bar" style="width:0%"></div></div>
+          </div>
+          <div class="achievements">
+            <h4>Achievements</h4>
+            <div id="badges" class="badges"></div>
+          </div>
+          <div class="quote">
+            <h4>Motivation</h4>
+            <div id="quote">"Small steps every day."</div>
+          </div>
+        </div>
+
+        <div class="settings card">
+          <h3>Settings</h3>
+          <div class="setting-item">
+            <label>Daily Reminder</label>
+            <input id="reminder-time" type="time" />
+            <button id="set-reminder" class="btn">Set</button>
+          </div>
+          <div class="setting-item">
+            <label>Export / Import</label>
+            <div class="import-export">
+              <button id="export-btn" class="btn">Export JSON</button>
+              <input id="import-file" type="file" accept="application/json" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">Built with ❤️ — Local only — No backend</footer>
+
+    <!-- Templates and hidden elements -->
+    <template id="habit-template">
+      <div class="habit-card card">
+        <div class="habit-main">
+          <div class="left-col">
+            <button class="complete-btn" title="Mark complete">✓</button>
+            <div class="habit-info">
+              <div class="habit-name">Habit</div>
+              <div class="habit-meta">Streak: <span class="streak">0</span></div>
+            </div>
+          </div>
+          <div class="right-col">
+            <div class="calendar history"></div>
+            <div class="card-actions">
+              <button class="edit">✏️</button>
+              <button class="delete">🗑️</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
