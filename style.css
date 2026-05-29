@@ -1,0 +1,70 @@
+:root{
+  --bg:#0f1724;
+  --card: rgba(255,255,255,0.06);
+  --glass: rgba(255,255,255,0.06);
+  --accent:#7c5cff;
+  --accent-2:#00d4ff;
+  --muted:rgba(255,255,255,0.7);
+  --glass-border: rgba(255,255,255,0.08);
+  --radius:14px;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#071428 0%,#0f1724 100%);margin:0;color:#e6eef8}
+.app{min-height:100vh;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 28px}
+.brand{font-weight:700;font-size:20px}
+.brand span{color:var(--accent)}
+.controls{display:flex;gap:10px;align-items:center}
+input[type=search]{padding:8px 12px;border-radius:10px;border:1px solid var(--glass-border);background:transparent;color:var(--muted);outline:none}
+.container{display:grid;grid-template-columns:1fr 360px;gap:20px;padding:20px}
+.card{background:linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));border-radius:var(--radius);padding:16px;border:1px solid var(--glass-border);backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+.dashboard .dash-row{display:flex;gap:24px;justify-content:space-between}
+.big{font-size:28px;font-weight:700;margin-top:6px}
+.filters .add-row{display:flex;gap:8px;margin-top:10px}
+.btn{padding:8px 12px;border-radius:10px;border:0;cursor:pointer;background:transparent;color:var(--muted)}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#071428;font-weight:600}
+.filter-row{display:flex;gap:8px;align-items:center}
+.filter{padding:8px 10px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer}
+.filter.active{background:linear-gradient(90deg,rgba(124,92,255,0.16),rgba(0,212,255,0.08));border-color:rgba(124,92,255,0.18)}
+.habits{margin-top:12px;display:flex;flex-direction:column;gap:12px}
+.habit-card{display:flex;flex-direction:column;padding:12px}
+.habit-main{display:flex;justify-content:space-between;align-items:center}
+.left-col{display:flex;align-items:center;gap:12px}
+.complete-btn{height:44px;width:44px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#071428;font-weight:700;cursor:pointer}
+.habit-name{font-weight:600}
+.habit-meta{font-size:12px;color:var(--muted);margin-top:4px}
+.history{display:flex;gap:6px;align-items:center}
+.history .dot{width:12px;height:12px;border-radius:3px;background:rgba(255,255,255,0.06)}
+.history .dot.active{background:linear-gradient(90deg,var(--accent),var(--accent-2));box-shadow:0 4px 10px rgba(124,92,255,0.12)}
+.card-actions{display:flex;gap:8px}
+.stat-row{display:flex;flex-direction:column;gap:8px}
+.progress{height:10px;background:rgba(255,255,255,0.04);border-radius:8px;overflow:hidden}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03)}
+.quote{margin-top:12px;font-style:italic;color:var(--muted)}
+.footer{padding:14px 20px;text-align:center;color:var(--muted);opacity:0.8}
+
+/* Responsive */
+@media (max-width:900px){
+  .container{grid-template-columns:1fr;}
+  .right{order:2}
+  .left{order:1}
+}
+
+/* small animations */
+.card{transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-6px)}
+
+/* Calendar grid */
+.calendar{display:flex;gap:6px}
+.calendar .cell{width:14px;height:14px;border-radius:3px;background:rgba(255,255,255,0.03)}
+.calendar .cell.completed{background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+
+/* Inputs */
+input,select{background:transparent;border:1px solid var(--glass-border);padding:8px;border-radius:8px;color:var(--muted)}
+
+/* Light theme */
+body.light{background:linear-gradient(180deg,#f6f8fb 0%,#eaf0ff 100%);color:#0b1430}
+body.light .card{background:linear-gradient(135deg,rgba(11,20,48,0.03),rgba(11,20,48,0.02));border-color:rgba(11,20,48,0.04)}
